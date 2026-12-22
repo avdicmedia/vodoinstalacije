@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kontakt i lokacija | Vodoinstalaterski radovi Husara</title>
+<meta name="description" content="Kontaktirajte Vodoinstalaterske radove Husara – telefon, WhatsApp, Viber, e-mail i lokacija.">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main>
+<section class="page-hero" style="--img:url(../images/slavina-2.jpg)" data-wave="#f5f9fe"><div class="container">
+  <div class="crumbs"><a href="index.html">Početna</a> &nbsp;/&nbsp; Kontakt</div>
+  <h1>Kontakt i lokacija</h1><p>Pozovite, pošaljite poruku ili popunite formu – javljamo se u najkraćem roku.</p>
+</div></section>
+<section class="section alt"><div class="container split" style="align-items:start">
+  <div class="reveal"><span class="eyebrow">Kontakt podaci</span><h2>Javite nam se</h2>
+    <ul class="contact-list">
+      <li><span class="ico" data-ico="phone"></span><div><b>Telefon</b><a data-tel="text"></a></div></li>
+      <li><span class="ico" data-ico="mail"></span><div><b>E-mail</b><a data-mail></a></div></li>
+      <li><span class="ico" data-ico="pin"></span><div><b>Adresa</b><span data-cfg="adresa"></span></div></li>
+      <li><span class="ico" data-ico="clock"></span><div><b>Radno vrijeme</b><span data-cfg="radnoVrijeme"></span></div></li>
+    </ul>
+    <p class="note" style="margin-top:20px"><b>Hitno curenje?</b> Najbrže ćete nas dobiti pozivom.</p></div>
+  <form class="form reveal" data-send="Upit sa web stranice">
+    <h3>Pošaljite upit</h3>
+    <div class="row"><div class="field"><label for="k-ime">Ime i prezime *</label><input id="k-ime" name="Ime" required autocomplete="name"></div>
+      <div class="field"><label for="k-tel">Telefon *</label><input id="k-tel" name="Telefon" type="tel" required autocomplete="tel"></div></div>
+    <div class="row"><div class="field"><label for="k-mj">Grad / mjesto</label><input id="k-mj" name="Mjesto"></div>
+      <div class="field"><label for="k-us">Usluga</label><select id="k-us" name="Usluga"><option>Grubi radovi – razvod vode i odvoda</option><option>Fini radovi – montaža sanitarija</option><option>Kompletno kupatilo</option><option>Pumpe i hidropak</option><option>Ugradbeni elementi</option><option>Popravka / curenje</option><option>Ostalo</option></select></div></div>
+    <div class="field"><label for="k-p">Poruka *</label><textarea id="k-p" name="Poruka" required placeholder="Ukratko opišite šta vam treba..."></textarea></div>
+    <div class="btn-row"><button class="btn btn-wa" type="button" data-via="wa">Pošalji na WhatsApp</button><button class="btn btn-viber" type="button" data-via="viber">Pošalji na Viber</button><button class="btn btn-outline" type="button" data-via="mail">E-mail</button></div>
+    <p class="form-hint">Klikom se otvara vaša aplikacija sa pripremljenom porukom – samo je pošaljite.</p>
+  </form>
+</div></section>
+<section class="section"><div class="container">
+  <div class="head-center reveal"><span class="eyebrow">Lokacija</span><h2>Gdje se nalazimo</h2><p class="lead">Područje rada: <span data-cfg="podrucje"></span></p></div>
+  <iframe class="map reveal" data-map title="Mapa lokacije" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div></section>
+</main>
+<div id="footer"></div>
+<script src="js/site.js"></script>
+
+</body>
+</html>

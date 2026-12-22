@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator razvoda vode i odvoda u kupatilu | Husara</title>
+<meta name="description" content="Izračunajte okvirnu cijenu razvoda vode i odvoda u kupatilu. Odaberite sanitarne elemente i odmah dobijte broj izvoda i procjenu u KM.">
+<meta name="theme-color" content="#0a2540">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main>
+<section class="page-hero" style="--img:url(../images/kupatilo-1.jpg)" data-wave="#f5f9fe"><div class="container">
+  <div class="crumbs"><a href="index.html">Početna</a> &nbsp;/&nbsp; Kalkulator</div>
+  <h1>Kalkulator razvoda</h1><p>Odaberite šta imate u kupatilu i odmah vidite broj izvoda te okvirnu cijenu razvoda vode i odvoda.</p>
+</div></section>
+<section class="section alt"><div class="container calc">
+  <div>
+    <div class="form reveal">
+      <h3>1. Elementi u kupatilu</h3>
+      <div class="calc-items" id="items"></div>
+      <h3 style="margin-top:30px">2. Vrsta cijevi za vodu</h3>
+      <div class="chips" id="mat">
+        <label><input type="radio" name="mat" value="ppr" checked><span>PPR cijevi (zavarivanje)</span></label>
+        <label><input type="radio" name="mat" value="alu"><span>Alumplast / višeslojne cijevi</span></label>
+      </div>
+      <h3>3. Dodatno</h3>
+      <div class="chips">
+        <label><input type="checkbox" id="stem"><span>Štemanje zidova</span></label>
+        <label><input type="checkbox" id="fino"><span>Fina montaža sanitarija</span></label>
+        <label><input type="checkbox" id="proba" checked><span>Tlačna proba</span></label>
+      </div>
+      <p class="form-hint">Kalkulator daje procjenu cijene rada. Materijal se obračunava posebno, prema odabranim proizvođačima.</p>
+    </div>
+  </div>
+  <aside class="calc-result reveal">
+    <h3>Vaša procjena</h3>
+    <dl>
+      <div><dt>Izvodi vode</dt><dd id="r-voda">0</dd></div>
+      <div><dt>Izvodi odvoda</dt><dd id="r-odvod">0</dd></div>
+      <div><dt>Cijevi za vodu (okvirno)</dt><dd id="r-mv">0 m</dd></div>
+      <div><dt>Cijevi za odvod (okvirno)</dt><dd id="r-mo">0 m</dd></div>
+      <div><dt>Grubi radovi</dt><dd id="r-grubi">0 KM</dd></div>
+      <div id="row-fino" hidden><dt>Fina montaža</dt><dd id="r-fino">0 KM</dd></div>
+    </dl>
+    <div class="total"><small>Okvirna cijena rada</small><span id="r-total">0 KM</span></div>
+    <button class="btn btn-wa" id="send-wa" type="button">Pošalji na WhatsApp</button>
+    <button class="btn btn-viber" id="send-viber" type="button">Pošalji na Viber</button>
+    <a class="btn btn-ghost" data-tel><i data-ico="phone"></i> Pozovi</a>
+    <p class="fine">Procjena je informativna i nije obavezujuća ponuda. Tačnu cijenu dajemo nakon pregleda prostora.</p>
+  </aside>
+</div></section>
+</main>
+<div id="footer"></div>
+<script src="js/site.js"></script>
+<script>
+/* ===== CIJENE KALKULATORA – mijenjate ih ovdje (KM) ===== */
+const CIJENE = { izvodVode: 30, izvodOdvoda: 25, odvod110: 35, stemanje: 0.15, alumplast: 1.10, proba: 50, raspon: 0.10, metaraVodePoIzvodu: 2.5, metaraOdvodaPoIzvodu: 1.5 };
+/* naziv, opis, izvodi vode, izvodi odvoda, odvod Ø110?, cijena fine montaže, doplata za grubu ugradnju */
+const ELEMENTI = [
+  ['Umivaonik','topla + hladna voda, odvod',2,1,false,40,0],
+  ['WC šolja – monoblok','hladna voda, odvod Ø110',1,1,true,40,0],
+  ['Konzolna šolja + ugradbeni vodokotlić','hladna voda, odvod Ø110, montaža nosača',1,1,true,60,80],
+  ['Tuš (kabina ili walk-in)','topla + hladna voda, odvod',2,1,false,80,0],
+  ['Ugradbena (podžbukna) baterija','ugradnja tijela baterije u zid',0,0,false,0,60],
+  ['Kada','topla + hladna voda, odvod',2,1,false,80,0],
+  ['Bide','topla + hladna voda, odvod',2,1,false,40,0],
+  ['Veš mašina','hladna voda, odvod',1,1,false,15,0],
+  ['Bojler','ulaz hladne i izlaz tople vode',2,0,false,50,0],
+  ['Podni sifon / tuš kanalica','odvod u podu',0,1,false,0,30]
+];
+const poc = [1,0,1,1,0,0,0,1,1,0], q = [...poc], box = document.getElementById('items'), km = n => Math.round(n/5)*5;
+ELEMENTI.forEach((e,i) => box.insertAdjacentHTML('beforeend',
+  `<div class="calc-item" data-i="${i}"><div><b>${e[0]}</b><small>${e[1]}</small></div><div class="qty"><button type="button" data-d="-1" aria-label="Manje">−</button><output>${q[i]}</output><button type="button" data-d="1" aria-label="Više">+</button></div></div>`));
+box.addEventListener('click', ev => { const b = ev.target.closest('button'); if(!b) return; const it = b.closest('.calc-item'), i = +it.dataset.i; q[i] = Math.max(0, Math.min(9, q[i] + +b.dataset.d)); calc(); });
+document.querySelectorAll('#mat input,#stem,#fino,#proba').forEach(x => x.addEventListener('change', calc));
+let last = {};
+function calc(){
+  let v=0,o=0,gr=0,fi=0;
+  ELEMENTI.forEach((e,i) => { const n=q[i]; v+=e[2]*n; o+=e[3]*n; gr += n*(e[2]*CIJENE.izvodVode + e[3]*(e[4]?CIJENE.odvod110:CIJENE.izvodOdvoda) + e[6]); fi+=n*e[5];
+    const it = box.children[i]; it.classList.toggle('on',n>0); it.querySelector('output').textContent=n; });
+  const alu = document.querySelector('#mat input:checked').value==='alu', stem = document.getElementById('stem').checked, fino = document.getElementById('fino').checked, proba = document.getElementById('proba').checked;
+  if(alu) gr*=CIJENE.alumplast; if(stem) gr*=1+CIJENE.stemanje; if(proba && (v||o)) gr+=CIJENE.proba;
+  const tot = gr + (fino?fi:0), lo = km(tot*(1-CIJENE.raspon)), hi = km(tot*(1+CIJENE.raspon));
+  const set = (id,t) => document.getElementById(id).textContent = t;
+  set('r-voda',v); set('r-odvod',o); set('r-mv','~ '+Math.round(v*CIJENE.metaraVodePoIzvodu)+' m'); set('r-mo','~ '+Math.round(o*CIJENE.metaraOdvodaPoIzvodu)+' m');
+  set('r-grubi',km(gr)+' KM'); set('r-fino',km(fi)+' KM'); document.getElementById('row-fino').hidden=!fino;
+  set('r-total', tot ? lo+' – '+hi+' KM' : '0 KM');
+  last = {v,o,lo,hi,alu,stem,fino,proba};
+}
+function poruka(){
+  const st = ELEMENTI.map((e,i)=>q[i]?`- ${e[0]}: ${q[i]}`:'').filter(Boolean).join('\n');
+  return `Upit sa kalkulatora razvoda\n${st}\nCijevi: ${last.alu?'alumplast':'PPR'}\nŠtemanje: ${last.stem?'da':'ne'} | Fina montaža: ${last.fino?'da':'ne'} | Tlačna proba: ${last.proba?'da':'ne'}\nIzvodi vode: ${last.v}, izvodi odvoda: ${last.o}\nProcjena: ${last.lo} – ${last.hi} KM`;
+}
+document.getElementById('send-wa').onclick = () => husaraSend('wa', poruka());
+document.getElementById('send-viber').onclick = () => husaraSend('viber', poruka());
+calc();
+</script>
+</body>
+</html>
